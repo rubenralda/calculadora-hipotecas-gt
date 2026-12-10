@@ -1,0 +1,5 @@
+# El código
+1. Eliminar comentarios innecesarios explicando todo, como dice el Uncle Bob, el código debe poder explicarse por sí solo sin comentar tanto, de ser necesario crea un documento por aparte con la documentación necesaria del código.
+2. Los componentes como en amortización me parece mejor que se separe en archivos indicando que componente es cada quien siguiente lo que se recomienda en la documentación de Next.js
+3. Utiliza y/o instala Skills en el proyecto para mejorar el UX/UI de la página así como una dirección de diseño acorde.
+4. Ya conociendo la arquitectura del proyecto haz un planning por aparte para integrar el inicio de sesión con google para cualquier usuario que ingrese a la página permitiendo guardar sus cambios en su propio almacenamiento y restaurando su proceso al iniciar sesión.

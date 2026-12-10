@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// Cada usuario solo puede leer y escribir su propio documento users/{uid}.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['version', 'current', 'scenarios', 'updatedAt'])
+        && request.resource.data.scenarios is list
+        && request.resource.data.scenarios.size() <= 50;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,88 @@
+"use client";
+
+import { useCallback, useState } from "react";
+import { AmortizationTable, PlazoComparator } from "@/components/amortization";
+import { MisEscenarios } from "@/components/scenarios";
+import { useCalculator } from "./CalculatorProvider";
+
+const TABS = [
+  { value: "tabla", label: "Tabla de amortización" },
+  { value: "plazos", label: "Comparar plazos" },
+  { value: "escenarios", label: "Mis escenarios" },
+];
+
+export function DetailTabs({ tab, onTab, config, input, result }) {
+  const calc = useCalculator();
+  const { update } = calc;
+  const [plazos, setPlazos] = useState([]);
+  const [compareIds, setCompareIds] = useState([]);
+  const onAbonos = useCallback((prepayments) => update({ prepayments }), [update]);
+
+  function onKeyDown(e) {
+    const i = TABS.findIndex((t) => t.value === tab);
+    const delta = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!delta) return;
+    const next = TABS[(i + delta + TABS.length) % TABS.length].value;
+    onTab(next);
+    document.getElementById("tab-" + next)?.focus();
+  }
+
+  function remove(id) {
+    calc.removeScenario(id);
+    setCompareIds((ids) => ids.filter((x) => x !== id));
+  }
+
+  function load(c) {
+    calc.loadConfig(c);
+    onTab("tabla");
+    document.getElementById("calculadora")?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  return (
+    <div className="detail">
+      <div className="tabs" role="tablist" aria-label="Detalle del crédito" onKeyDown={onKeyDown}>
+        {TABS.map((t) => (
+          <button
+            key={t.value}
+            type="button"
+            role="tab"
+            id={"tab-" + t.value}
+            aria-selected={tab === t.value}
+            aria-controls="detail-panel"
+            tabIndex={tab === t.value ? 0 : -1}
+            className={"tab" + (tab === t.value ? " is-active" : "")}
+            onClick={() => onTab(t.value)}
+          >
+            {t.label}
+            {t.value === "escenarios" && calc.scenarios.length > 0 ? <span className="tab-count">{calc.scenarios.length}</span> : null}
+            {t.value === "tabla" && config.prepayments.length > 0 ? <span className="tab-count">{config.prepayments.length}</span> : null}
+          </button>
+        ))}
+      </div>
+      <div className="tab-panel" role="tabpanel" id="detail-panel" aria-labelledby={"tab-" + tab}>
+        {tab === "tabla" ? (
+          <AmortizationTable
+            result={result}
+            moneda={config.moneda}
+            abonos={config.prepayments}
+            onAbonos={onAbonos}
+          />
+        ) : tab === "plazos" ? (
+          <PlazoComparator input={input} plazos={plazos} onChange={setPlazos} moneda={config.moneda} />
+        ) : (
+          <MisEscenarios
+            scenarios={calc.scenarios}
+            onSave={calc.saveScenario}
+            onLoad={load}
+            onRemove={remove}
+            compareIds={compareIds}
+            onToggleCompare={(id) =>
+              setCompareIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]))
+            }
+            moneda={config.moneda}
+          />
+        )}
+      </div>
+    </div>
+  );
+}

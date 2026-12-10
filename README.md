@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Calculadora Hipotecaria GT
 
-## Getting Started
+Calculadora gratuita de cuota hipotecaria para Guatemala: crédito FHA, subsidio de la Ley de Interés
+Preferencial (LIP), Mi Primera Vivienda, cuota nivelada o sobre saldos, seguro de incendio, IUSI, tabla
+de amortización con abonos a capital, comparador de plazos y escenarios. Cada resultado muestra su
+fórmula con los números del usuario.
 
-First, run the development server:
+Sitio 100% estático (Next.js `output: "export"`), publicado en GitHub Pages. El inicio de sesión con
+Google es opcional y usa Firebase Authentication + Cloud Firestore.
+
+## Desarrollo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # opcional: solo para probar el inicio de sesión
+npm run dev                  # http://localhost:3000
+npm test                     # pruebas del modelo financiero (node:test)
+npm run lint
+npm run build                # genera ./out
+npm run preview              # sirve ./out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Publicar en GitHub Pages
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+1. Sube el repositorio a GitHub con la rama `main`.
+2. En **Settings › Pages**, elige **Source: GitHub Actions**.
+3. Cada push a `main` ejecuta `.github/workflows/deploy.yml`: lint, pruebas, build y publicación. La subruta
+   (`/nombre-del-repo/`) y la URL pública se configuran solas.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Inicio de sesión con Google (opcional)
 
-## Learn More
+Funciona igual que en otras apps estáticas en GitHub Pages: Firebase hace el inicio de sesión en una
+ventana de Google y guarda los datos del usuario en el documento `users/{uid}` de Firestore. Desde el
+menú de su cuenta, el usuario elige **Guardar en mi cuenta** o **Cargar de mi cuenta**. Sin configurar,
+el botón no aparece y la app guarda todo en el navegador.
 
-To learn more about Next.js, take a look at the following resources:
+1. Crea un proyecto en [Firebase](https://console.firebase.google.com) y agrega una **app web**. Copia
+   `apiKey`, `authDomain`, `projectId` y `appId`.
+2. **Authentication › Sign-in method**: habilita **Google**.
+3. **Authentication › Settings › Authorized domains**: agrega `TU_USUARIO.github.io` (y tu dominio propio si
+   usas uno).
+4. **Firestore Database**: créala en modo producción y publica las reglas de [`firestore.rules`](./firestore.rules)
+   (cada usuario solo puede leer y escribir su propio documento).
+5. En GitHub, **Settings › Secrets and variables › Actions › Variables**, crea `FIREBASE_API_KEY`,
+   `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID` y `FIREBASE_APP_ID`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Estos valores de Firebase son públicos por diseño; la protección de los datos la dan las reglas de Firestore.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## SEO
 
-## Deploy on Vercel
+- HTML prerenderizado con todo el contenido (calculadora, guía y preguntas frecuentes).
+- Metadatos, Open Graph, URL canónica, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`.
+- Datos estructurados JSON-LD (`WebApplication` y `FAQPage`).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Después de publicar, registra el sitio en [Google Search Console](https://search.google.com/search-console)
+y envía `https://TU_USUARIO.github.io/NOMBRE-DEL-REPO/sitemap.xml`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Documentación
+
+- [Modelo financiero](./docs/MODELO-FINANCIERO.md): fórmulas, LIP, abonos.
+- [Arquitectura](./docs/ARQUITECTURA.md): capas, flujo de datos y convenciones.

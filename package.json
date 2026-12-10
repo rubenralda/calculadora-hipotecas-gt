@@ -1,14 +1,18 @@
 {
-  "name": "casa-clara",
+  "name": "calculadora-hipotecaria-gt",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test",
+    "preview": "npx serve@latest out"
   },
   "dependencies": {
+    "firebase": "^13.4.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.8",
     "next": "16.2.10",
     "react": "19.2.4",
     "react-dom": "19.2.4"
@@ -16,5 +20,6 @@
   "devDependencies": {
     "eslint": "^9",
     "eslint-config-next": "16.2.10"
-  }
+  },
+  "type": "module"
 }
