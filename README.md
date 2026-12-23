@@ -53,7 +53,10 @@ Estos valores de Firebase son públicos por diseño; la protección de los datos
 - Datos estructurados JSON-LD (`WebApplication` y `FAQPage`).
 
 Después de publicar, registra el sitio en [Google Search Console](https://search.google.com/search-console)
-y envía `https://TU_USUARIO.github.io/NOMBRE-DEL-REPO/sitemap.xml`.
+como propiedad de **prefijo de URL** (`https://TU_USUARIO.github.io/NOMBRE-DEL-REPO/`), elige verificar con
+**etiqueta HTML**, copia solo el valor de `content` y guárdalo como variable `GOOGLE_SITE_VERIFICATION` en
+**Settings › Secrets and variables › Actions › Variables**. Vuelve a ejecutar el workflow, pulsa «Verificar» y envía
+`sitemap.xml`. Para Bing Webmaster Tools es igual con la variable `BING_SITE_VERIFICATION`.
 
 ## Documentación
 

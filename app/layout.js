@@ -37,6 +37,13 @@ export const metadata = {
   },
   twitter: { card: "summary_large_image", title: SITE.title, description: SITE.description },
   robots: { index: true, follow: true },
+  // Verificación de propiedad en Google Search Console y Bing Webmaster Tools (variables del repositorio).
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
   formatDetection: { telephone: false },
 };
 
