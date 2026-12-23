@@ -128,7 +128,7 @@ test("LIP con plazo menor a 4 años tiene un solo tramo", () => {
   near(r.tasaInicial, 4.86, 1e-9);
 });
 
-test("Mi Primera Vivienda: tramo por salarios mínimos", () => {
+test("Mi Primera Casa: tramo por salarios mínimos", () => {
   assert.equal(primeraViviendaTier(300000, 4002.28).total, 5.0);
   assert.equal(primeraViviendaTier(500000, 4002.28).total, 5.5);
   assert.equal(primeraViviendaTier(800000, 4002.28).overLimit, true);
@@ -145,4 +145,13 @@ test("relación cuota/ingreso: alta en cuanto pasa el 30% que aceptan los bancos
   assert.equal(capacityStatus(0.3).tone, "warn");
   assert.equal(capacityStatus(0.301).tone, "bad");
   assert.equal(capacityStatus(0.325).tone, "bad");
+});
+
+test("intereses totales = cuotas + abonos − monto financiado (con LIP y abonos)", () => {
+  const r = compute({
+    ...base,
+    lipEnabled: true,
+    prepayments: [{ id: "a", tipo: "mensual", monto: 300, mes: 1, efecto: "plazo" }, { id: "b", tipo: "unico", monto: 20000, mes: 30, efecto: "cuota" }],
+  });
+  near(r.totalCuotas + r.totalAbonos - r.principal, r.totalInteres, 0.05);
 });

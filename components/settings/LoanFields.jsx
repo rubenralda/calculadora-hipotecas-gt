@@ -75,6 +75,7 @@ export function LoanFields({ config, update, result }) {
         hint={`${result.nProgramado} cuotas mensuales`}
       />
       <RangeField
+        id="campo-ingreso"
         label="Ingreso mensual del hogar"
         value={ingreso}
         min={ranges.ingreso.min}
@@ -82,7 +83,8 @@ export function LoanFields({ config, update, result }) {
         step={ranges.ingreso.step}
         onChange={(v) => update({ ingreso: v })}
         format={money}
-        hint="Para evaluar tu capacidad de pago"
+        emptyPlaceholder={money(0)}
+        hint={ingreso > 0 ? "Para evaluar tu capacidad de pago" : "Escríbelo para saber si la cuota te alcanza"}
       />
     </fieldset>
   );

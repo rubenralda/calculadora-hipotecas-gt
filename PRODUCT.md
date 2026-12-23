@@ -24,7 +24,7 @@ Calculadora hipotecaria gratuita y específica para Guatemala. Calcula la cuota 
 
 Tres cosas juntas que las calculadoras de bancos y de FHA no ofrecen:
 
-1. **Hecha para Guatemala:** crédito FHA, subsidio de la Ley de Interés Preferencial (LIP) por tramos, Mi Primera Vivienda, IUSI, seguro de incendio, y cuota nivelada o sobre saldos en un solo lugar.
+1. **Hecha para Guatemala:** crédito FHA, subsidio de la Ley de Interés Preferencial (LIP) por tramos, Mi Primera Casa (también buscado como Mi Primera Vivienda), IUSI, seguro de incendio, y cuota nivelada o sobre saldos en un solo lugar.
 2. **Muestra las fórmulas:** cada resultado enseña su fórmula con los números del propio usuario.
 3. **Planificación completa:** abonos a capital, comparador de plazos, escenarios guardados y exportación a PDF, no solo una cuota.
 

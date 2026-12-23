@@ -11,8 +11,7 @@ export default function Home() {
     <CalculatorProvider>
       <SiteHeader />
       <main id="contenido">
-        <Hero />
-        <Calculator />
+        <Calculator intro={<Hero />} />
         <HowItWorks />
         <Faq items={faq} />
       </main>

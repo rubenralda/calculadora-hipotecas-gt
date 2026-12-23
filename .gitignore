@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# impeccable: estado local de sesiones y caché
+.impeccable/live/
+.impeccable/hook.cache.json

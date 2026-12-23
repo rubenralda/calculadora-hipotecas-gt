@@ -27,7 +27,7 @@ function cuotaNiveladaEq(saldo, tasaAnual, meses, cuota, money, subIndex) {
         />
       </Eq>
       <Where>
-        {S} = {subIndex ? "saldo al iniciar el tramo" : "saldo a financiar"} · {i} = {r} ÷ 12 = {pct(tasaAnual)} ÷ 12 = {pct(im)} ·{" "}
+        {subIndex ? <V sub={subIndex}>C</V> : C} = capital + interés de cada mes · {S} = {subIndex ? "saldo al iniciar el tramo" : "monto a financiar"} · {i} = {r} ÷ 12 = {pct(tasaAnual)} ÷ 12 = {pct(im)} ·{" "}
         {subIndex ? <V>k</V> : n} = {meses} {subIndex ? "meses restantes" : "cuotas"}
       </Where>
     </>
@@ -108,15 +108,15 @@ export function TramoFormula({ tramo, result, moneda }) {
   );
 }
 
-export function CuotaTotalFormula({ result, moneda }) {
+export function CuotaTotalFormula({ result, moneda, title = "Cuota mensual" }) {
   const money = (v) => fmtMoney(v, moneda, 2);
   return (
-    <MathBlock title="Cuota mensual">
+    <MathBlock title={title}>
       <Eq lhs="Cuota">
-        {C} <Op>+</Op> <V>IUSI</V> <Op>+</Op> <V>Seguro</V>
+        Capital + interés <Op>+</Op> <V>Seguro</V> <Op>+</Op> <V>IUSI</V>
       </Eq>
       <Eq lhs="" result={money(result.cuotaTotal)}>
-        {money(result.cuota)} <Op>+</Op> {money(result.iusiMensual)} <Op>+</Op> {money(result.seguroIncendioMensual)}
+        {money(result.cuota)} <Op>+</Op> {money(result.seguroIncendioMensual)} <Op>+</Op> {money(result.iusiMensual)}
       </Eq>
     </MathBlock>
   );
@@ -128,7 +128,7 @@ export function SeguroFormula({ result, moneda }) {
       <Eq lhs={<V>Seguro</V>} result={fmtMoney(result.seguroIncendioMensual, moneda, 2)}>
         <Frac num={<>{fmtMoney(result.principal, moneda)}<Op>×</Op>{fmtPct(result.rates.seguroIncendio)}</>} den={12} />
       </Eq>
-      <Where>saldo a financiar × tasa anual ÷ 12</Where>
+      <Where>monto a financiar × tasa anual ÷ 12</Where>
     </MathBlock>
   );
 }
@@ -146,7 +146,7 @@ export function IusiFormula({ result, moneda }) {
 
 export function PrincipalFormula({ result, moneda }) {
   return (
-    <MathBlock title="Saldo a financiar">
+    <MathBlock title="Monto a financiar">
       <Eq lhs={P} result={fmtMoney(result.principal, moneda)}>
         {fmtMoney(result.valor, moneda)} <Op>−</Op> {fmtMoney(result.enganche, moneda)}
       </Eq>
@@ -158,15 +158,18 @@ export function PrincipalFormula({ result, moneda }) {
 export function InteresFormula({ result, moneda }) {
   return (
     <MathBlock title="Intereses totales">
-      <Eq lhs={<V>I</V>} result={fmtMoney(result.totalInteres, moneda)}>
-        <span className="m-sum">
-          <span className="m-sum-top">{result.n}</span>
-          <span className="m-sum-sym">Σ</span>
-          <span className="m-sum-bot"><V>k</V>=1</span>
-        </span>
-        <V sub={<><V>k</V>−1</>}>S</V><Op>·</Op><V sub={<V>k</V>}>i</V>
+      <Eq lhs="Intereses">
+        Cuotas {result.totalAbonos > 0 ? <><Op>+</Op> Abonos </> : null}<Op>−</Op> Monto a financiar
       </Eq>
-      <Where>suma del interés de cada cuota: saldo del mes anterior × tasa mensual</Where>
+      <Eq lhs="" result={fmtMoney(result.totalInteres, moneda)}>
+        {fmtMoney(result.totalCuotas, moneda)}
+        {result.totalAbonos > 0 ? <><Op>+</Op> {fmtMoney(result.totalAbonos, moneda)}</> : null}
+        <Op>−</Op> {fmtMoney(result.principal, moneda)}
+      </Eq>
+      <Where>
+        Todo lo que pagas en {result.n} cuotas (sin IUSI ni seguro) menos lo que te prestaron. Mes a mes, el interés es el
+        saldo del mes anterior × la tasa mensual.
+      </Where>
       {result.lipEnabled ? (
         <Where>Además, el subsidio LIP cubre {fmtMoney(result.totalSubsidio, moneda)} que no pagas tú.</Where>
       ) : null}
@@ -177,7 +180,7 @@ export function InteresFormula({ result, moneda }) {
 export function TotalFormula({ result, moneda }) {
   const money = (v) => fmtMoney(v, moneda);
   return (
-    <MathBlock title="Total a pagar">
+    <MathBlock title="Total con enganche">
       <Eq lhs={<V>T</V>} result={money(result.totalConEnganche)}>
         {money(result.enganche)} <Op>+</Op> {money(result.totalCuotas)} <Op>+</Op> {money(result.totalCargos)}
         {result.totalAbonos > 0 ? <><Op>+</Op> {money(result.totalAbonos)}</> : null}

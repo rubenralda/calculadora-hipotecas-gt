@@ -6,12 +6,12 @@ import { MisEscenarios } from "@/components/scenarios";
 import { useCalculator } from "./CalculatorProvider";
 
 const TABS = [
-  { value: "tabla", label: "Tabla de amortización" },
-  { value: "plazos", label: "Comparar plazos" },
-  { value: "escenarios", label: "Mis escenarios" },
+  { value: "tabla", label: "Tabla de amortización", short: "Tabla" },
+  { value: "plazos", label: "Comparar plazos", short: "Plazos" },
+  { value: "escenarios", label: "Mis escenarios", short: "Escenarios" },
 ];
 
-export function DetailTabs({ tab, onTab, config, input, result }) {
+export function DetailTabs({ tab, onTab, config, input, result, renameId, onRenamed, focusMonth }) {
   const calc = useCalculator();
   const { update } = calc;
   const [plazos, setPlazos] = useState([]);
@@ -32,14 +32,14 @@ export function DetailTabs({ tab, onTab, config, input, result }) {
     setCompareIds((ids) => ids.filter((x) => x !== id));
   }
 
-  function load(c) {
-    calc.loadConfig(c);
+  function load(scenario) {
+    calc.loadScenario(scenario);
     onTab("tabla");
     document.getElementById("calculadora")?.scrollIntoView({ behavior: "smooth" });
   }
 
   return (
-    <div className="detail">
+    <div className="detail" id="detalle">
       <div className="tabs" role="tablist" aria-label="Detalle del crédito" onKeyDown={onKeyDown}>
         {TABS.map((t) => (
           <button
@@ -53,7 +53,8 @@ export function DetailTabs({ tab, onTab, config, input, result }) {
             className={"tab" + (tab === t.value ? " is-active" : "")}
             onClick={() => onTab(t.value)}
           >
-            {t.label}
+            <span className="tab-label">{t.label}</span>
+            <span className="tab-label-short" aria-hidden="true">{t.short}</span>
             {t.value === "escenarios" && calc.scenarios.length > 0 ? <span className="tab-count">{calc.scenarios.length}</span> : null}
             {t.value === "tabla" && config.prepayments.length > 0 ? <span className="tab-count">{config.prepayments.length}</span> : null}
           </button>
@@ -66,15 +67,26 @@ export function DetailTabs({ tab, onTab, config, input, result }) {
             moneda={config.moneda}
             abonos={config.prepayments}
             onAbonos={onAbonos}
+            notify={calc.notify}
+            focusMonth={focusMonth}
           />
         ) : tab === "plazos" ? (
-          <PlazoComparator input={input} plazos={plazos} onChange={setPlazos} moneda={config.moneda} />
+          <PlazoComparator
+            input={input}
+            plazos={plazos}
+            onChange={setPlazos}
+            moneda={config.moneda}
+            variable={result.tramos.length > 1 || result.method === "sobre-saldos"}
+          />
         ) : (
           <MisEscenarios
             scenarios={calc.scenarios}
             onSave={calc.saveScenario}
             onLoad={load}
             onRemove={remove}
+            onRename={calc.renameScenario}
+            renameId={renameId}
+            onRenamed={onRenamed}
             compareIds={compareIds}
             onToggleCompare={(id) =>
               setCompareIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]))

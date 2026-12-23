@@ -1,23 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { Segmented } from "@/components/ui";
+import { CloseIcon, Segmented } from "@/components/ui";
 import { currencySymbol, fmtMoney } from "@/lib/format";
 
 const EFECTOS = [
-  { value: "plazo", label: "Menos plazo" },
-  { value: "cuota", label: "Menor cuota" },
+  { value: "plazo", label: "El plazo" },
+  { value: "cuota", label: "La cuota" },
 ];
 
 function describe(a, moneda) {
   const monto = fmtMoney(a.monto, moneda);
-  const efecto = a.efecto === "cuota" ? "baja cuota" : "baja plazo";
-  if (a.tipo === "mensual") return `${monto} cada mes desde el ${a.mes} · ${efecto}`;
-  if (a.tipo === "anual") return `${monto} cada año (mes ${a.mes}) · ${efecto}`;
-  return `${monto} en el mes ${a.mes} · ${efecto}`;
+  if (a.tipo === "mensual") return `${monto} cada mes desde el ${a.mes}`;
+  if (a.tipo === "anual") return `${monto} cada año (mes ${a.mes})`;
+  return `${monto} en el mes ${a.mes}`;
 }
 
-export function AbonosBar({ abonos, onChange, efecto, onEfecto, moneda, interesAhorrado, mesesAhorrados }) {
+export function AbonosBar({ abonos, onChange, onRemove, efecto, onEfecto, moneda, view, onMensual, interesAhorrado, mesesAhorrados }) {
   const [adding, setAdding] = useState(false);
   const [tipo, setTipo] = useState("mensual");
   const [monto, setMonto] = useState("");
@@ -41,10 +40,23 @@ export function AbonosBar({ abonos, onChange, efecto, onEfecto, moneda, interesA
     <div className="abonos">
       <div className="abonos-row">
         <p className="abonos-help">
-          Escribe un abono a capital en la columna <b>Abono</b> del mes que quieras.
+          {view === "anual" ? (
+            <>
+              Los abonos se escriben mes por mes.{" "}
+              <button type="button" className="link" onClick={onMensual}>Escribir un abono</button>
+            </>
+          ) : (
+            <>
+              Escribe un abono a capital en la columna <b>Abono</b> del mes que quieras.
+              <span className="kbd-hint"> Con ↑ y ↓ cambias de mes.</span>
+            </>
+          )}
         </p>
         <div className="abonos-actions">
-          <Segmented size="sm" label="Efecto del abono" value={efecto} onChange={onEfecto} options={EFECTOS} />
+          <span className="abonos-efecto">
+            <span className="abonos-efecto-label" aria-hidden="true">Cada abono reduce</span>
+            <Segmented size="sm" label="Cada abono reduce" value={efecto} onChange={onEfecto} options={EFECTOS} />
+          </span>
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setAdding(!adding)} aria-expanded={adding}>
             {adding ? "Cancelar" : "+ Abono recurrente"}
           </button>
@@ -77,7 +89,14 @@ export function AbonosBar({ abonos, onChange, efecto, onEfecto, moneda, interesA
           {abonos.map((a) => (
             <span key={a.id} className="chip">
               {describe(a, moneda)}
-              <button type="button" className="chip-x" onClick={() => onChange(abonos.filter((x) => x.id !== a.id))} aria-label="Quitar abono">×</button>
+              <button
+                type="button"
+                className="chip-x"
+                onClick={() => onRemove(abonos.filter((x) => x.id !== a.id), "Se quitó el abono.")}
+                aria-label={`Quitar abono de ${describe(a, moneda)}`}
+              >
+                <CloseIcon />
+              </button>
             </span>
           ))}
           {interesAhorrado > 0 ? (
@@ -86,7 +105,7 @@ export function AbonosBar({ abonos, onChange, efecto, onEfecto, moneda, interesA
               {mesesAhorrados > 0 ? <> y <b>{mesesAhorrados}</b> meses</> : null}
             </span>
           ) : null}
-          <button type="button" className="link" onClick={() => onChange([])}>Quitar todos</button>
+          <button type="button" className="link" onClick={() => onRemove([], "Se quitaron todos los abonos.")}>Quitar todos</button>
         </div>
       ) : null}
     </div>

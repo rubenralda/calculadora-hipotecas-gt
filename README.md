@@ -1,7 +1,7 @@
 # Calculadora Hipotecaria GT
 
 Calculadora gratuita de cuota hipotecaria para Guatemala: crédito FHA, subsidio de la Ley de Interés
-Preferencial (LIP), Mi Primera Vivienda, cuota nivelada o sobre saldos, seguro de incendio, IUSI, tabla
+Preferencial (LIP), Mi Primera Casa (Mi Primera Vivienda), cuota nivelada o sobre saldos, seguro de incendio, IUSI, tabla
 de amortización con abonos a capital, comparador de plazos y escenarios. Cada resultado muestra su
 fórmula con los números del usuario.
 

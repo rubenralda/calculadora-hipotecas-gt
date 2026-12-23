@@ -1,12 +1,14 @@
-import { Plus_Jakarta_Sans, STIX_Two_Text } from "next/font/google";
+import { Archivo, STIX_Two_Text } from "next/font/google";
 import { SITE } from "@/lib/site";
 import { THEME_KEY } from "@/lib/storage";
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({
+// Archivo (Omnibus-Type, Argentina): grotesca con cifras tabulares pensada para datos. Se carga variable con
+// el eje de ancho para que los títulos y la cuota usen la versión expandida sin otra familia.
+const sans = Archivo({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -42,8 +44,8 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#0b2552" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a1426" },
+    { media: "(prefers-color-scheme: light)", color: "#1f3a33" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1310" },
   ],
 };
 

@@ -8,13 +8,19 @@ export function V({ children, sub }) {
 }
 
 export function Sup({ children }) {
-  return <sup className="m-sup">{children}</sup>;
+  return (
+    <sup className="m-sup">
+      <span className="sr-only"> elevado a </span>
+      {children}
+    </sup>
+  );
 }
 
 export function Frac({ num, den }) {
   return (
     <span className="m-frac">
       <span className="m-num">{num}</span>
+      <span className="sr-only"> dividido entre </span>
       <span className="m-den">{den}</span>
     </span>
   );

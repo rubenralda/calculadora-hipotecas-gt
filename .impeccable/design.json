@@ -1,0 +1,662 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T19:48:20+00:00",
+  "title": "Design System: Calculadora de hipotecas Guatemala",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Papel de plano",
+        "canonical": "oklch(96.4% 0.007 124.4)",
+        "tonalRamp": [
+          "#0a0c09",
+          "#232521",
+          "#3f403c",
+          "#5d5e5a",
+          "#7c7e7a",
+          "#9d9f9b",
+          "#c3c5c0",
+          "#edefea"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Hoja",
+        "canonical": "oklch(98.0% 0.005 117.9)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#242421",
+          "#3f403d",
+          "#5d5e5b",
+          "#7d7e7a",
+          "#9e9f9b",
+          "#c4c4c1",
+          "#eeefeb"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Papel pálido",
+        "canonical": "oklch(94.2% 0.010 125.7)",
+        "tonalRamp": [
+          "#0a0c08",
+          "#232520",
+          "#3e413b",
+          "#5c5f59",
+          "#7c7e78",
+          "#9da099",
+          "#c2c5be",
+          "#edf0e9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "oklch(24.1% 0.022 175.8)",
+        "tonalRamp": [
+          "#050d0b",
+          "#1a2724",
+          "#34443f",
+          "#51625d",
+          "#70827d",
+          "#91a39e",
+          "#b8c8c3",
+          "#e4f2ee"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Tinta media",
+        "canonical": "oklch(41.8% 0.029 169.5)",
+        "tonalRamp": [
+          "#040e0a",
+          "#182822",
+          "#31453d",
+          "#4e635b",
+          "#6d837a",
+          "#8ea49b",
+          "#b6c9c1",
+          "#e3f3ec"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Tinta tenue",
+        "canonical": "oklch(49.5% 0.027 168.9)",
+        "tonalRamp": [
+          "#040e0a",
+          "#192822",
+          "#32443d",
+          "#4f635b",
+          "#6e837a",
+          "#8fa49b",
+          "#b7c9c1",
+          "#e3f3ec"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "oklch(80.3% 0.021 159.6)",
+        "tonalRamp": [
+          "#060d09",
+          "#1d2721",
+          "#37433c",
+          "#546159",
+          "#738179",
+          "#94a39a",
+          "#bac8c0",
+          "#e6f2eb"
+        ]
+      },
+      "line-2": {
+        "role": "neutral",
+        "displayName": "Línea fina",
+        "canonical": "oklch(89.3% 0.012 153.7)",
+        "tonalRamp": [
+          "#080d09",
+          "#202621",
+          "#3b423d",
+          "#59605b",
+          "#787f7a",
+          "#99a19b",
+          "#bfc6c1",
+          "#e9f1eb"
+        ]
+      },
+      "navy": {
+        "role": "primary",
+        "displayName": "Tinta de plano",
+        "canonical": "oklch(32.4% 0.036 175.5)",
+        "tonalRamp": [
+          "#020e0b",
+          "#152823",
+          "#2d463f",
+          "#48645d",
+          "#67857c",
+          "#89a69d",
+          "#b2cac3",
+          "#e0f4ee"
+        ]
+      },
+      "on-navy": {
+        "role": "neutral",
+        "displayName": "Papel sobre tinta",
+        "canonical": "oklch(96.4% 0.007 124.4)",
+        "tonalRamp": [
+          "#0a0c09",
+          "#232521",
+          "#3f403c",
+          "#5d5e5a",
+          "#7c7e7a",
+          "#9d9f9b",
+          "#c3c5c0",
+          "#edefea"
+        ]
+      },
+      "on-navy-2": {
+        "role": "neutral",
+        "displayName": "Papel tenue sobre tinta",
+        "canonical": "oklch(83.2% 0.027 166.6)",
+        "tonalRamp": [
+          "#040e09",
+          "#192822",
+          "#33443d",
+          "#4f635a",
+          "#6e837a",
+          "#8fa49b",
+          "#b7c9c1",
+          "#e4f3ec"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Verde de enlace",
+        "canonical": "oklch(47.5% 0.080 160.7)",
+        "tonalRamp": [
+          "#001005",
+          "#022c1b",
+          "#184a34",
+          "#306b4f",
+          "#4f8c6d",
+          "#77ac90",
+          "#a4d0b8",
+          "#d6f8e5"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Verde de enlace hundido",
+        "canonical": "oklch(40.7% 0.069 160.9)",
+        "tonalRamp": [
+          "#001006",
+          "#092b1c",
+          "#204935",
+          "#376a51",
+          "#578a70",
+          "#7dab92",
+          "#a8cfba",
+          "#d9f7e6"
+        ]
+      },
+      "primary-soft": {
+        "role": "primary",
+        "displayName": "Halo verde",
+        "canonical": "oklch(91.8% 0.020 154.9)",
+        "tonalRamp": [
+          "#070d08",
+          "#1d2720",
+          "#38433b",
+          "#556159",
+          "#748178",
+          "#95a299",
+          "#bbc8bf",
+          "#e7f2ea"
+        ]
+      },
+      "lot-cap": {
+        "role": "secondary",
+        "displayName": "Verde de lote",
+        "canonical": "oklch(58.6% 0.113 152.4)",
+        "tonalRamp": [
+          "#001201",
+          "#002e10",
+          "#074d26",
+          "#206f3e",
+          "#41905b",
+          "#6eb081",
+          "#9dd4ab",
+          "#d1fbdb"
+        ]
+      },
+      "lot-light": {
+        "role": "secondary",
+        "displayName": "Verde claro de lote",
+        "canonical": "oklch(82.1% 0.073 155.0)",
+        "tonalRamp": [
+          "#001004",
+          "#0b2b19",
+          "#224931",
+          "#3a6a4c",
+          "#598a6a",
+          "#7fab8d",
+          "#aacfb5",
+          "#daf7e3"
+        ]
+      },
+      "lot-int": {
+        "role": "tertiary",
+        "displayName": "Ocre de interés",
+        "canonical": "oklch(75.1% 0.146 84.4)",
+        "tonalRamp": [
+          "#190500",
+          "#391d00",
+          "#5c3700",
+          "#815400",
+          "#a57400",
+          "#c29735",
+          "#e3bf75",
+          "#ffebb4"
+        ]
+      },
+      "over": {
+        "role": "tertiary",
+        "displayName": "Coral de exceso",
+        "canonical": "oklch(61.2% 0.165 32.0)",
+        "tonalRamp": [
+          "#250000",
+          "#4c0000",
+          "#761607",
+          "#a32f1c",
+          "#cb503a",
+          "#e77b66",
+          "#ffa896",
+          "#ffdacb"
+        ]
+      },
+      "bad": {
+        "role": "tertiary",
+        "displayName": "Coral de error",
+        "canonical": "oklch(52.5% 0.155 32.1)",
+        "tonalRamp": [
+          "#240000",
+          "#4a0300",
+          "#731b0d",
+          "#9f3421",
+          "#c7543f",
+          "#e47e6a",
+          "#ffaa98",
+          "#ffdbcd"
+        ]
+      },
+      "dark-bg": {
+        "role": "neutral",
+        "displayName": "Papel de plano (oscuro)",
+        "canonical": "oklch(19.8% 0.016 174.1)",
+        "tonalRamp": [
+          "#060d0b",
+          "#1d2623",
+          "#37433f",
+          "#55615d",
+          "#74807c",
+          "#95a29e",
+          "#bbc8c3",
+          "#e6f1ee"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Hoja (oscuro)",
+        "canonical": "oklch(22.9% 0.021 174.5)",
+        "tonalRamp": [
+          "#050d0b",
+          "#1b2723",
+          "#34443f",
+          "#52625d",
+          "#71827c",
+          "#92a39d",
+          "#b8c8c3",
+          "#e5f2ee"
+        ]
+      },
+      "dark-surface-2": {
+        "role": "neutral",
+        "displayName": "Papel pálido (oscuro)",
+        "canonical": "oklch(26.0% 0.025 173.8)",
+        "tonalRamp": [
+          "#040e0b",
+          "#1a2723",
+          "#33443f",
+          "#50625c",
+          "#6f827c",
+          "#8fa49d",
+          "#b7c9c3",
+          "#e4f2ed"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Tinta (oscuro)",
+        "canonical": "oklch(93.6% 0.011 158.8)",
+        "tonalRamp": [
+          "#080d0a",
+          "#202622",
+          "#3b423e",
+          "#59605b",
+          "#787f7b",
+          "#99a19c",
+          "#bfc6c1",
+          "#e9f1ec"
+        ]
+      },
+      "dark-ink-2": {
+        "role": "neutral",
+        "displayName": "Tinta media (oscuro)",
+        "canonical": "oklch(80.5% 0.022 162.9)",
+        "tonalRamp": [
+          "#050d09",
+          "#1c2721",
+          "#35443c",
+          "#53625a",
+          "#728279",
+          "#93a39a",
+          "#b9c8c0",
+          "#e5f2eb"
+        ]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Línea (oscuro)",
+        "canonical": "oklch(40.7% 0.036 171.6)",
+        "tonalRamp": [
+          "#020e0a",
+          "#152822",
+          "#2e463e",
+          "#49655b",
+          "#68857b",
+          "#8aa69c",
+          "#b2cbc2",
+          "#e0f4ed"
+        ]
+      },
+      "dark-navy": {
+        "role": "primary",
+        "displayName": "Tinta de plano (oscuro)",
+        "canonical": "oklch(17.7% 0.015 171.8)",
+        "tonalRamp": [
+          "#060d0a",
+          "#1d2623",
+          "#38423f",
+          "#56605d",
+          "#75807c",
+          "#96a29d",
+          "#bbc7c3",
+          "#e7f1ed"
+        ]
+      },
+      "dark-primary": {
+        "role": "primary",
+        "displayName": "Verde de enlace (oscuro)",
+        "canonical": "oklch(80.3% 0.087 156.8)",
+        "tonalRamp": [
+          "#001104",
+          "#022c18",
+          "#174b30",
+          "#2f6c4a",
+          "#4e8d68",
+          "#77ad8b",
+          "#a4d1b4",
+          "#d5f9e2"
+        ]
+      },
+      "dark-lot-cap": {
+        "role": "secondary",
+        "displayName": "Verde de lote (oscuro)",
+        "canonical": "oklch(63.5% 0.111 153.1)",
+        "tonalRamp": [
+          "#001101",
+          "#002e11",
+          "#074d27",
+          "#206e40",
+          "#41905d",
+          "#6eb082",
+          "#9ed3ad",
+          "#d1fbdc"
+        ]
+      },
+      "dark-lot-int": {
+        "role": "tertiary",
+        "displayName": "Ocre de interés (oscuro)",
+        "canonical": "oklch(70.8% 0.133 82.8)",
+        "tonalRamp": [
+          "#190600",
+          "#381d00",
+          "#5b3800",
+          "#805400",
+          "#a37400",
+          "#c09744",
+          "#e1bf7e",
+          "#ffebb9"
+        ]
+      },
+      "dark-over": {
+        "role": "tertiary",
+        "displayName": "Coral de exceso (oscuro)",
+        "canonical": "oklch(73.8% 0.129 33.1)",
+        "tonalRamp": [
+          "#210000",
+          "#450d04",
+          "#6c2517",
+          "#963e2c",
+          "#bd5d49",
+          "#da8472",
+          "#f9af9f",
+          "#ffdfd1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display ancha",
+        "purpose": "Título de la página, ancho 115%."
+      },
+      "amount": {
+        "displayName": "Cuota",
+        "purpose": "La cifra de la cuota, ancho 112%, tabulares."
+      },
+      "headline": {
+        "displayName": "Titular",
+        "purpose": "Secciones de guía y preguntas, ancho 112%."
+      },
+      "title": {
+        "displayName": "Título",
+        "purpose": "Título de la calculadora, ancho 110%."
+      },
+      "group": {
+        "displayName": "Rótulo de grupo",
+        "purpose": "Grupos del formulario, minúsculas con línea de 1px, ancho 108%."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Texto corrido."
+      },
+      "label": {
+        "displayName": "Rótulo técnico",
+        "purpose": "Cotas, ejes, leyendas y límite; ancho 80–85%."
+      },
+      "formula": {
+        "displayName": "Fórmula",
+        "purpose": "Bloques de «Ver cálculo» en STIX Two Text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "flotante",
+        "value": "0 1px 2px rgb(20 35 31 / 0.08), 0 12px 32px rgb(20 35 31 / 0.14)",
+        "purpose": "Solo menús, diálogos, avisos, popover de fórmulas y barra inferior del celular."
+      },
+      {
+        "name": "flotante-oscuro",
+        "value": "0 2px 4px rgb(0 0 0 / 0.35), 0 16px 40px rgb(0 0 0 / 0.5)",
+        "purpose": "Lo mismo en el tema oscuro."
+      },
+      {
+        "name": "foco",
+        "value": "0 0 0 1px var(--primary), 0 0 0 4px var(--primary-soft)",
+        "purpose": "Anillo de foco de campos."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Giro del marcador de preguntas (0.2s)."
+      },
+      {
+        "name": "state",
+        "value": "0.15s",
+        "purpose": "Cambios de fondo, borde y color en botones."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "640px"
+      },
+      {
+        "name": "guide-two-col",
+        "value": "900px"
+      },
+      {
+        "name": "calc-two-col",
+        "value": "961px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón de acción",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Acción principal de la columna de resultado (Descargar PDF).",
+      "html": "<button class=\"ds-btn-accent\">Descargar PDF</button>",
+      "css": ".ds-btn-accent{font-family:var(--sans,Archivo,system-ui,sans-serif);display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid transparent;border-radius:2px;background:var(--navy,#1f3a33);color:var(--on-navy,#f2f4ef);font-size:14.5px;font-weight:600;cursor:pointer;transition:background .15s}.ds-btn-accent:hover{background:var(--ink,#14231f)}.ds-btn-accent:focus-visible{outline:2px solid var(--primary,#2c6a4d);outline-offset:2px}"
+    },
+    {
+      "name": "Botón fantasma",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acciones secundarias: borde de tinta, sin relleno.",
+      "html": "<button class=\"ds-btn-ghost\">Guardar escenario</button>",
+      "css": ".ds-btn-ghost{font-family:var(--sans,Archivo,system-ui,sans-serif);display:inline-flex;align-items:center;padding:10px 16px;border:1px solid var(--ink,#14231f);border-radius:2px;background:transparent;color:var(--ink,#14231f);font-size:14.5px;font-weight:600;cursor:pointer;transition:background .15s}.ds-btn-ghost:hover{background:var(--surface-2,#eaede6)}.ds-btn-ghost:focus-visible{outline:2px solid var(--primary,#2c6a4d);outline-offset:2px}"
+    },
+    {
+      "name": "Selector segmentado",
+      "kind": "chip",
+      "refersTo": "segmented-option-active",
+      "description": "Una regla con divisiones; la opción activa se rellena de tinta.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button class=\"ds-seg-btn is-active\">Quetzales</button><button class=\"ds-seg-btn\">Dólares</button></div>",
+      "css": ".ds-seg{display:inline-flex;border:1px solid var(--ink,#14231f);border-radius:3px;overflow:hidden}.ds-seg-btn{font-family:var(--sans,Archivo,system-ui,sans-serif);padding:7px 14px;border:0;border-radius:0;background:transparent;color:var(--ink-2,#3d524a);font-size:14px;font-weight:600;cursor:pointer}.ds-seg-btn+.ds-seg-btn{border-left:1px solid var(--line,#b4c3ba)}.ds-seg-btn:hover{color:var(--ink,#14231f)}.ds-seg-btn.is-active{background:var(--navy,#1f3a33);color:var(--on-navy,#f2f4ef)}.ds-seg-btn:focus-visible{outline:2px solid var(--primary,#2c6a4d);outline-offset:-2px}"
+    },
+    {
+      "name": "Deslizador de riel fino",
+      "kind": "input",
+      "refersTo": "slider-thumb",
+      "description": "Riel de 2px con mango rectangular de lote.",
+      "html": "<input class=\"ds-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" style=\"--pct:40%\">",
+      "css": ".ds-range{-webkit-appearance:none;appearance:none;width:260px;height:24px;background:transparent}.ds-range::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,var(--ink,#14231f) var(--pct),var(--line,#b4c3ba) var(--pct))}.ds-range::-moz-range-track{height:2px;background:linear-gradient(to right,var(--ink,#14231f) var(--pct),var(--line,#b4c3ba) var(--pct))}.ds-range::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:22px;margin-top:-10px;border-radius:1px;background:var(--lot-own,#9fd3b0);border:2px solid var(--ink,#14231f)}.ds-range::-moz-range-thumb{width:8px;height:18px;border-radius:1px;background:var(--lot-own,#9fd3b0);border:2px solid var(--ink,#14231f)}.ds-range:focus-visible{outline:2px solid var(--primary,#2c6a4d);outline-offset:2px}"
+    },
+    {
+      "name": "Campo de valor",
+      "kind": "input",
+      "refersTo": "field-value",
+      "description": "Cifra editable alineada a la derecha.",
+      "html": "<input class=\"ds-field\" value=\"Q 450,000\">",
+      "css": ".ds-field{font-family:var(--sans,Archivo,system-ui,sans-serif);min-width:120px;padding:6px 10px;border:1px solid var(--line,#b4c3ba);border-radius:2px;background:var(--surface,#f8f9f5);color:var(--ink,#14231f);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.ds-field:focus-visible{outline:none;box-shadow:0 0 0 1px var(--primary,#2c6a4d),0 0 0 4px var(--primary-soft,#dae8de)}"
+    },
+    {
+      "name": "Barra del sitio",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Barra de tinta con la manzana de cuatro lotes.",
+      "html": "<header class=\"ds-header\"><svg viewBox=\"0 0 32 32\" width=\"28\" height=\"28\"><rect x=\"1\" y=\"1\" width=\"30\" height=\"30\" rx=\"2\" fill=\"none\" stroke=\"#f2f4ef\" stroke-width=\"2\"/><rect x=\"6\" y=\"6\" width=\"9\" height=\"9\" fill=\"#9fd3b0\"/><rect x=\"17\" y=\"6\" width=\"9\" height=\"9\" fill=\"#9fd3b0\"/><rect x=\"6\" y=\"17\" width=\"9\" height=\"9\" fill=\"#9fd3b0\"/><rect x=\"17\" y=\"17\" width=\"9\" height=\"9\" fill=\"#f2f4ef\"/></svg><span class=\"ds-brand\">Hipotecas</span><span class=\"ds-gt\">GT</span><nav><a href=\"#\">Calculadora</a><a href=\"#\">Guía</a></nav></header>",
+      "css": ".ds-header{font-family:var(--sans,Archivo,system-ui,sans-serif);display:flex;align-items:center;gap:10px;height:60px;padding:0 24px;background:var(--navy,#1f3a33);color:var(--on-navy,#f2f4ef);border-bottom:1px solid rgb(255 255 255/.08)}.ds-brand{font-size:17px;font-weight:500;font-stretch:108%}.ds-gt{padding:0 5px;border:1px solid rgb(255 255 255/.4);border-radius:2px;font-size:12px;font-stretch:85%}.ds-header nav{margin-left:auto;display:flex;gap:18px}.ds-header a{color:var(--on-navy-2,#b8cec4);text-decoration:none;font-size:14.5px}.ds-header a:hover{color:var(--on-navy,#f2f4ef);text-decoration:underline;text-underline-offset:3px}.ds-header a:focus-visible{outline:2px solid var(--lot-light,#9fd3b0);outline-offset:2px}"
+    },
+    {
+      "name": "Barra acotada",
+      "kind": "custom",
+      "refersTo": "cota",
+      "description": "La primera cuota a escala, con cotas medidas y el límite del 30%.",
+      "html": "<figure class=\"ds-cota\"><figcaption>A dónde va cada quetzal de la primera cuota</figcaption><div class=\"ds-cota-plot\"><span class=\"ds-cota-lim-label\" style=\"left:82%\">30% de tu ingreso · Q3,600</span><div class=\"ds-cota-bar\"><span style=\"width:48%;background:#d9a521\"></span><span style=\"width:22%;background:#3f8f5a\"></span><span style=\"width:3%;background:#9fd3b0\"></span><span style=\"width:2%;background:#eaede6\"></span></div><div class=\"ds-cota-dims\"><span style=\"width:48%\">Q2,110</span><span style=\"width:22%\">Q965</span><span style=\"width:5%\"></span></div><span class=\"ds-cota-lim\" style=\"left:82%\"></span></div></figure>",
+      "css": ".ds-cota{font-family:var(--sans,Archivo,system-ui,sans-serif);margin:0;width:420px;color:var(--ink,#14231f)}.ds-cota figcaption{margin-bottom:10px;font-size:13px;font-weight:600;font-stretch:85%;color:var(--ink-2,#3d524a)}.ds-cota-plot{position:relative;padding-top:22px}.ds-cota-bar{display:flex;height:30px}.ds-cota-bar span{border:1px solid var(--ink,#14231f)}.ds-cota-bar span+span{border-left:0}.ds-cota-dims{display:flex;height:30px;margin-top:4px}.ds-cota-dims span{position:relative;border-left:1px solid var(--ink,#14231f);padding-top:8px;text-align:center;font-size:12.5px;font-weight:600;font-stretch:85%;font-variant-numeric:tabular-nums;background:linear-gradient(var(--ink,#14231f),var(--ink,#14231f)) 0 4px/100% 1px no-repeat}.ds-cota-dims span:last-child{border-right:1px solid var(--ink,#14231f)}.ds-cota-lim{position:absolute;top:16px;bottom:0;border-left:2px dashed var(--ink-2,#3d524a)}.ds-cota-lim-label{position:absolute;top:0;transform:translateX(-100%);padding-right:6px;font-size:12.5px;font-weight:600;font-stretch:85%;white-space:nowrap;color:var(--ink-2,#3d524a)}"
+    },
+    {
+      "name": "Plano de pagos",
+      "kind": "custom",
+      "refersTo": "plano",
+      "description": "Cada cuota un lote, cada año una manzana de 6×2; tinta por estado.",
+      "html": "<svg class=\"ds-plano\" viewBox=\"0 0 131 21\" width=\"262\" height=\"42\"><g fill=\"#d9a521\"><rect x=\"0\" y=\"0\" width=\"10\" height=\"10\"/><rect x=\"11\" y=\"0\" width=\"10\" height=\"10\"/><rect x=\"22\" y=\"0\" width=\"10\" height=\"10\"/><rect x=\"33\" y=\"0\" width=\"10\" height=\"10\"/><rect x=\"44\" y=\"0\" width=\"10\" height=\"10\"/><rect x=\"55\" y=\"0\" width=\"10\" height=\"10\"/><rect x=\"0\" y=\"11\" width=\"10\" height=\"10\"/><rect x=\"11\" y=\"11\" width=\"10\" height=\"10\"/><rect x=\"22\" y=\"11\" width=\"10\" height=\"10\"/></g><g fill=\"#3f8f5a\"><rect x=\"33\" y=\"11\" width=\"10\" height=\"10\"/><rect x=\"44\" y=\"11\" width=\"10\" height=\"10\"/><rect x=\"55\" y=\"11\" width=\"10\" height=\"10\"/><rect x=\"71\" y=\"0\" width=\"10\" height=\"10\"/><rect x=\"82\" y=\"0\" width=\"10\" height=\"10\"/><rect x=\"93\" y=\"0\" width=\"10\" height=\"10\"/><rect x=\"104\" y=\"0\" width=\"10\" height=\"10\"/><rect x=\"115\" y=\"0\" width=\"10\" height=\"10\"/><rect x=\"71\" y=\"11\" width=\"10\" height=\"10\"/><rect x=\"82\" y=\"11\" width=\"10\" height=\"10\"/></g><circle cx=\"87\" cy=\"5\" r=\"2.2\" fill=\"#f8f9f5\" stroke=\"#14231f\" stroke-width=\"1.4\"/><g fill=\"none\" stroke=\"#53675f\" stroke-dasharray=\"2 1.5\"><rect x=\"93.5\" y=\"11.5\" width=\"9\" height=\"9\"/><rect x=\"104.5\" y=\"11.5\" width=\"9\" height=\"9\"/><rect x=\"115.5\" y=\"11.5\" width=\"9\" height=\"9\"/><rect x=\"126.5\" y=\"0.5\" width=\"4\" height=\"9\"/></g></svg>",
+      "css": ".ds-plano{display:block}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El plano de lotificación",
+    "overview": "La página es el plano de venta del lote que se compra: papel de plano frío, tinta verde oscura en líneas de 1 px, esquinas rectas y tintas planas de lote. Cada quetzal de la cuota se mide con cotas reales, como se acota un terreno; las cifras mandan y el dibujo existe para probarlas. La densidad es la de una memoria de cálculo: columnas fijas donde solo cambian las cifras, hojas separadas por líneas, no por sombras.\n\nLa calculadora es una sola hoja con borde de tinta, partida en dos por una línea: a la izquierda el título ancho, el programa y el formulario con rieles finos; a la derecha la cuota grande, la barra acotada y el plano de pagos. El tema oscuro es el mismo plano en negativo: fondo verde casi negro, líneas claras, tintas un paso más claras o más apagadas.\n\nRechazos confirmados: el encabezado azul degradado con tarjeta blanca flotando encima, los rótulos en mayúsculas con tracking y las rejillas de tarjetas iguales.",
+    "keyCharacteristics": [
+      "Líneas de 1 px en tinta (`ink` en claro, `line` en oscuro) como única estructura.",
+      "Esquinas de 0 a 4 px; nunca píldoras.",
+      "Archivo variable con eje de ancho: ancha para títulos y la cuota, angosta para rótulos técnicos.",
+      "Tintas planas de lote con significado fijo; ninguna tinta es decorativa.",
+      "Sin degradados de superficie y sin sombras en el plano; la sombra existe solo en lo que flota."
+    ],
+    "rules": [
+      {
+        "name": "The Ochre Is Interest Rule",
+        "body": "El ocre de lote (`lot-int`) significa interés y nada más. El lote propio del logo es papel, los controles usan verde claro, las advertencias no toman ocre de lote.",
+        "section": "colors"
+      },
+      {
+        "name": "The Coral Only Overflows Rule",
+        "body": "El coral (`over`) aparece solo cuando la cuota excede el límite del 30% del ingreso. Si no hay exceso, no hay coral en pantalla.",
+        "section": "colors"
+      },
+      {
+        "name": "The Same Ink Same Meaning Rule",
+        "body": "Una tinta de lote dice lo mismo en la barra, en el plano, en la leyenda y en la guía LIP. Nuevas vistas reutilizan el mapa existente; no inventan colores.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width Is The Hierarchy Rule",
+        "body": "La jerarquía se arma con el eje de ancho y el peso, no con mayúsculas ni tracking. Ancho 108–115% para títulos y cifras protagonistas; 80–90% para rótulos técnicos.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Toda cifra que pueda cambiar (cuota, medidas, tablas, leyendas) usa `tabular-nums` para que las columnas no bailen.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lines Not Shadows Rule",
+        "body": "Lo que está en el plano se separa con una línea de 1 px. Una sombra solo se gana flotando sobre él.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** separar todo lo que vive en el plano con líneas de 1 px: `ink` en claro, `line` en oscuro.",
+      "**Do** dar jerarquía con el eje de ancho de Archivo: 108–115% para títulos y la cuota, 80–90% para rótulos técnicos.",
+      "**Do** dibujar cifras a escala real cuando se comparan (cuota contra límite, tramos LIP contra meses, plazos contra plazos) con la misma escala para todos.",
+      "**Do** usar el ocre de lote solo para interés y el coral solo para el exceso del límite.",
+      "**Do** mantener las esquinas entre 0 y 4px y escribir rótulos en minúsculas con mayúscula inicial.",
+      "**Do** invertir el plano en oscuro (fondo `dark-bg`, líneas claras) en vez de atenuar el tema claro."
+    ],
+    "donts": [
+      "**Don't** usar el encabezado azul degradado con una tarjeta blanca encima.",
+      "**Don't** usar rótulos en mayúsculas con tracking como encabezados de sección o de grupo.",
+      "**Don't** armar rejillas de tarjetas iguales; los pasos y opciones van en renglones con líneas.",
+      "**Don't** poner degradados en fondos o superficies; el único degradado permitido es el corte duro del riel del deslizador, que marca el valor.",
+      "**Don't** usar ocre para advertencias, etiquetas, chips o el lote propio del logo.",
+      "**Don't** poner sombra a hojas, paneles o pasos; la sombra es solo para lo que flota.",
+      "**Don't** usar radios de píldora (999px) ni radios mayores de 4px."
+    ]
+  }
+}

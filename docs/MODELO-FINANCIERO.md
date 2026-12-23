@@ -49,9 +49,14 @@ Estado (informativo; no se resta de la cuota).
 Si hay abonos que reducen el plazo, al cambiar de tramo se conserva el plazo ya acortado (se calcula
 con NPER antes de recalcular la cuota).
 
-Límite legal: vivienda de hasta 170 salarios mínimos.
+Límite legal: vivienda de hasta 170 salarios mínimos (`LIP_MAX_SALARIOS`). Fuera de ese valor la calculadora avisa
+y no propone la LIP como alternativa; la elegibilidad final la confirma el banco.
 
-## Mi Primera Vivienda (CHN)
+Si la cotización es una sola tasa con seguros (`tasaIncluyeSeguros`), el usuario escribe la tasa total y el interés
+del banco se obtiene restando prima FHA y desgravamen: el subsidio se descuenta solo de ese interés, nunca de los
+seguros.
+
+## Mi Primera Casa (CHN; también buscado como «Mi Primera Vivienda»)
 
 Tasa fija preferencial según el **valor de la vivienda en salarios mínimos** (base 2026:
 Q4,002.28, editable):
@@ -61,6 +66,11 @@ Q4,002.28, editable):
 | ≤ 91 salarios | 5.0% | banco 3.74% + FHA 1.26% |
 | 91–170 salarios | 5.5% | banco 4.24% + FHA 1.26% |
 | > 170 salarios | (fuera del límite) | usa 5.5% con aviso |
+
+El tramo depende del **precio de venta**, no del monto del crédito (precio menos enganche). Lo dice el CHN en
+sus [preguntas frecuentes de «Mi Primera Casa»](https://www.chn.com.gt/wp-content/uploads/2025/09/Preguntas-Frecuentes-MPC.pdf)
+(actualización de agosto de 2025, pregunta 8): «La tasa de interés no depende del monto de crédito que se
+solicite, dependerá del precio de venta del inmueble».
 
 ## Abonos a capital
 
@@ -83,4 +93,5 @@ o como **monto fiscal** fijo (estructuración). `iusiMensual = base × tasaIusi/
 
 `ratio = cuota mensual más alta del crédito / ingreso` (con LIP, la del mes 85 en adelante). Cómoda ≤ 25%, ajustada ≤ 30% y alta por encima del 30%, que es el límite que suelen aceptar los bancos
 (`RATIO_COMODO` y `RATIO_RECOMENDADO` en `lib/mortgage.js`). Si la relación es alta, se muestra el ingreso necesario
-(`cuota más alta / 0.30`).
+(`cuota más alta / 0.30`) y, con `capacityOptions` (`lib/config.js`), la relación con un plazo y un enganche mayores y el
+precio de vivienda con el que la relación llega al 30%, con el mismo enganche (%) y plazo.

@@ -15,7 +15,9 @@ export function SiteFooter() {
             {SITE.name} es una herramienta independiente y gratuita; no está afiliada al FHA, al CHN ni a ningún banco.
           </p>
         </div>
-        <p className="footer-copy">© {year} {SITE.name}</p>
+        <p className="footer-copy">
+          © {year} <a href="https://rubenralda.github.io">Ruben Ralda</a>
+        </p>
       </div>
     </footer>
   );
