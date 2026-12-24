@@ -62,3 +62,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      # Avisa a Bing (y a los buscadores de IndexNow) que la página cambió. La clave es pública por diseño.
+      - name: Avisar a IndexNow
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          INDEXNOW_KEY: 1e89bf289c5338acbe358d4944b3ea48
+        run: |
+          curl -fsS -G "https://api.indexnow.org/indexnow" \
+            --data-urlencode "url=${PAGE_URL}" \
+            --data-urlencode "key=${INDEXNOW_KEY}" \
+            --data-urlencode "keyLocation=${PAGE_URL}${INDEXNOW_KEY}.txt" \
+            -o /dev/null -w "IndexNow: %{http_code}\n" || echo "IndexNow no respondió; no bloquea la publicación."

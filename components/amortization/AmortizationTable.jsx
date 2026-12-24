@@ -25,7 +25,9 @@ function subscribeMobile(cb) {
 
 // En celular la vista anual (un renglón por año) se lee sin quedar atrapado en 300 filas.
 function useDefaultView() {
-  const mobile = useSyncExternalStore(subscribeMobile, () => window.matchMedia(MOBILE_QUERY).matches, () => false);
+  // El HTML prerenderizado lleva la vista anual (25 filas, liviano para buscadores); en escritorio el navegador pasa
+  // a la mensual al hidratar.
+  const mobile = useSyncExternalStore(subscribeMobile, () => window.matchMedia(MOBILE_QUERY).matches, () => true);
   return mobile ? "anual" : "mensual";
 }
 
